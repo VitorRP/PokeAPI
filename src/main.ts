@@ -1,4 +1,4 @@
 function main() {
   const a = '';
-  const b = '';
+  console.log(a);
 }
