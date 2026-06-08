@@ -1,33 +1,29 @@
 import { Pokemon } from '../models/Pokemon';
+import { PokemonValidator } from '../validators/PokemonValidator';
 
-interface PokeApiResponse {
-  id: number;
-  name: string;
-  height: number;
-  weight: number;
-  types: {
-    type: {
-      name: string;
-    };
-  }[];
-}
+export class PokeApiService {
+  private pokeApiBaseUrl = 'https://pokeapi.co/api/v2/pokemon';
 
-async function fetchPokemon(
-  nameOrId: string | number,
-): Promise<Pokemon | null> {
-  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${nameOrId}`);
+  async buscarPokemon(nameOrId: string): Promise<Pokemon> {
+    try {
+      const response = await fetch(`${this.pokeApiBaseUrl}/${nameOrId}`);
 
-  if (!response.ok) {
-    return null;
+      switch (response.status) {
+        case 200:
+          return PokemonValidator.validateApiResponse(await response.json());
+        case 404:
+          throw new Error(`Pokemon não encontrado: ${nameOrId}`);
+        default:
+          throw new Error(
+            `Não foi possível buscar o Pokemon. Status: ${String(response.status)}`,
+          );
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        throw error;
+      }
+
+      throw new Error('Falha de conexão com a PokeAPI.');
+    }
   }
-
-  const data: PokeApiResponse = await response.json();
-
-  return {
-    id: data.id,
-    name: data.name,
-    height: data.height,
-    weight: data.weight,
-    types: data.types.map((t) => t.type.name),
-  };
 }
