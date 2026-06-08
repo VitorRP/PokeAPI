@@ -47,7 +47,7 @@ Antes de executar o projeto, é necessário ter instalado:
 Clone o repositório:
 
 ```bash
-git clone LINK_DO_REPOSITORIO
+git clone https://github.com/VitorRP/PokeAPI/tree/main
 ```
 
 Acesse a pasta do projeto:
@@ -213,12 +213,6 @@ A classe `BoxService` é responsável por ler o arquivo `pc_box.json`, salvar Po
 ### TerminalController
 
 A classe `TerminalController` gerencia o menu do terminal, recebe as entradas do usuário e chama os serviços necessários para executar cada operação.
-
-## Organização do Kanban
-
-Link do Kanban:
-
-COLE_AQUI_O_LINK
 
 ## Branches utilizadas
 
