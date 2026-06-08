@@ -22,9 +22,8 @@ export class TerminalController {
     try {
       let continuar = true;
 
-      console.log('POKEDEX');
-
       while (continuar) {
+        console.log('\nPOKEDEX');
         const respostaOperacao =
           await this.interfaceConsole.question(formatMainMenu());
 
@@ -43,7 +42,7 @@ export class TerminalController {
             console.log('Aplicação finalizada.');
             break;
           default:
-            console.log('Opção invalida.');
+            console.log('Opção inválida.');
         }
       }
     } catch (error) {
@@ -60,17 +59,17 @@ export class TerminalController {
 
   private async buscarESalvarPokemon(): Promise<void> {
     const respostaBusca = await this.interfaceConsole.question(
-      'Digite o nome ou ID do Pokemon:\n',
+      'Digite o nome ou ID do Pokémon: ',
     );
 
     const nameOrId = PokemonValidator.validateSearchTerm(respostaBusca);
     const pokemon = await this.pokeApiService.buscarPokemon(nameOrId);
 
-    console.log(`[OK] Pokemon encontrado: ${pokemon.name}`);
+    console.log(`Pokémon encontrado: ${pokemon.name}`);
     console.log(formatPokemonLine(pokemon));
 
     const gravarResposta = await this.interfaceConsole.question(
-      `Deseja gravar "${pokemon.name}" no arquivo? (Digite: S ou N):\n`,
+      `Deseja gravar "${pokemon.name}" no arquivo? (Digite: S ou N): `,
     );
 
     if (gravarResposta.trim().toUpperCase() === 'S') {
@@ -79,11 +78,11 @@ export class TerminalController {
     }
 
     if (gravarResposta.trim().toUpperCase() === 'N') {
-      console.log('Pokemon não gravado...');
+      console.log('Pokémon não gravado...');
       return;
     }
 
-    console.log('Opção inválida. Pokemon não gravado...');
+    console.log('Opção inválida. Pokémon não gravado...');
   }
 
   private async listarCatalogo(): Promise<void> {
@@ -103,7 +102,7 @@ export class TerminalController {
 
   private async removerPokemon(): Promise<void> {
     const respostaId = await this.interfaceConsole.question(
-      'Digite o ID do Pokemon que deseja remover:\n',
+      'Digite o ID do Pokémon que deseja remover: ',
     );
 
     const id = Number(respostaId);

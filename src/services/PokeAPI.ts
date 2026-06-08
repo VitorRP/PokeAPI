@@ -12,10 +12,10 @@ export class PokeApiService {
         case 200:
           return PokemonValidator.validateApiResponse(await response.json());
         case 404:
-          throw new Error(`Pokemon não encontrado: ${nameOrId}`);
+          throw new Error(`Pokémon não encontrado: ${nameOrId}`);
         default:
           throw new Error(
-            `Não foi possível buscar o Pokemon. Status: ${String(response.status)}`,
+            `Não foi possível buscar o Pokémon. Status: ${String(response.status)}`,
           );
       }
     } catch (error) {

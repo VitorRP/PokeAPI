@@ -5,6 +5,8 @@ export class Pokemon {
     private _height: number,
     private _weight: number,
     private _types: string[],
+    private _health: number,
+    private _attack: number,
   ) {}
 
   get id(): number {
@@ -27,6 +29,14 @@ export class Pokemon {
     return this._types;
   }
 
+  get health(): number {
+    return this._health;
+  }
+
+  get attack(): number {
+    return this._attack;
+  }
+
   toJSON() {
     return {
       id: this.id,
@@ -34,6 +44,8 @@ export class Pokemon {
       height: this.height,
       weight: this.weight,
       types: this.types,
+      health: this.health,
+      attack: this.attack,
     };
   }
 }

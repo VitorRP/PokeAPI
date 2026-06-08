@@ -32,14 +32,14 @@ export class BoxService {
     const pokemonExiste = pokemons.some((pokemon) => pokemon.id === id);
 
     if (!pokemonExiste) {
-      console.log('Nenhum Pokemon encontrado com esse ID.');
+      console.log('Nenhum Pokémon encontrado com esse ID.');
       return;
     }
 
     const pokemonsAtualizados = pokemons.filter((pokemon) => pokemon.id !== id);
     await this.salvarArquivo(pokemonsAtualizados);
 
-    console.log('Pokemon removido do catálogo.');
+    console.log('Pokémon removido do catálogo.');
   }
 
   private async lerArquivo(): Promise<Pokemon[]> {
